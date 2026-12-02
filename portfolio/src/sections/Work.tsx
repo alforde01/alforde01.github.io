@@ -6,9 +6,11 @@ import "../styles/Work.css";
 import Navbar from "../components/Navbar";
 
 const Work = () => {
-  const [isModalOpen, setIsModalOpen] = React.useState(false);
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const [activeModal, setActiveModal] = React.useState<
+    "disney" | "famu" | null
+  >(null);
+  const openModal = (modal: "disney" | "famu") => setActiveModal(modal);
+  const closeModal = () => setActiveModal(null);
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if ((e.target as HTMLDivElement).classList.contains("modal")) {
@@ -106,10 +108,11 @@ const Work = () => {
             <p>{project.date}</p>
             <p>{project.role}</p>
             <p>{project.description}</p>
-            {project.title === "Disney Internship" ? (
-              <button onClick={openModal}>View More</button>
+            {project.title ===
+            "Walt Disney World Parks & Resorts Internship" ? (
+              <button onClick={() => openModal("disney")}>View More</button>
             ) : project.title === "Florida A&M University" ? (
-              <button onClick={openModal}>View More</button>
+              <button onClick={() => openModal("famu")}>View More</button>
             ) : (
               <a href={project.link} target="_blank" rel="noopener noreferrer">
                 View More
@@ -119,7 +122,7 @@ const Work = () => {
         ))}
       </Slider>
       {/* Modal for Disney Internship */}
-      {isModalOpen && (
+      {activeModal === "disney" && (
         <div className="modal" onClick={handleOverlayClick}>
           <div className="modal-content">
             <h2>Disney Internship</h2>
